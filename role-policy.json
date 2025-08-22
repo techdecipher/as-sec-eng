@@ -1,0 +1,18 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "PutGetLifecycleOnTaggedBuckets",
+      "Effect": "Allow",
+      "Action": [
+        "s3:PutBucketLifecycleConfiguration",
+        "s3:GetBucketLifecycleConfiguration",
+        "s3:GetBucketLocation"
+      ],
+      "Resource": "arn:aws:s3:::*",
+      "Condition": {
+        "StringEquals": { "s3:ResourceTag/Lifecycle": "ManagedBySSM" }
+      }
+    }
+  ]
+}
