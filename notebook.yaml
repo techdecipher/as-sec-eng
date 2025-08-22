@@ -1,0 +1,25 @@
+schemaVersion: '0.3'
+description: "Apply a default lifecycle policy to an S3 bucket"
+assumeRole: "{{ AutomationAssumeRole }}"
+parameters:
+  BucketName:
+    type: String
+    description: "Name of the S3 bucket"
+  ExpireAfterDays:
+    type: String
+    default: "30"
+    description: "Days to keep objects before expiry"
+mainSteps:
+  - name: PutLifecycle
+    action: aws:executeAwsApi
+    inputs:
+      Service: s3
+      Api: PutBucketLifecycleConfiguration
+      Bucket: "{{ BucketName }}"
+      LifecycleConfiguration:
+        Rules:
+          - ID: "ExpireOldObjects"
+            Status: "Enabled"
+            Filter: {}          # applies to all objects
+            Expiration:
+              Days: "{{ ExpireAfterDays }}"
