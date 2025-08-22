@@ -20,6 +20,6 @@ mainSteps:
         Rules:
           - ID: "ExpireOldObjects"
             Status: "Enabled"
-            Filter: {}          # applies to all objects
+            Filter: {}
             Expiration:
               Days: "{{ ExpireAfterDays }}"
